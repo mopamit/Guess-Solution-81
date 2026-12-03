@@ -18,14 +18,16 @@
 :root{
   --blue:#17365e; --green:#6db580; --mustard:#e7b976; --burg:#832058;
   --bg:#f6f3ec; --card:#fff; --line:#e6e1d6; --soft:#f7f5f0; --muted:#6b7a8a;
-  --math:'PrisMath','STIX Two Text','Times New Roman',serif;
+  --math:'SimplerPro',Arial,sans-serif; --mathx:'PrisMath','STIX Two Text','Times New Roman',serif;
   --r:20px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:'SimplerPro',Arial,sans-serif;background:var(--bg);color:var(--blue)}
+body{background:linear-gradient(rgba(246,243,236,.72),rgba(246,243,236,.86)),url('assets/stadium.webp') center bottom/cover fixed no-repeat,var(--bg)}
 button,input{font:inherit}
 body{overflow-x:hidden}
-.v{font-family:var(--math);font-style:italic;font-weight:500;padding:0 .04em}
+.op{font-family:var(--mathx);font-style:normal;font-weight:500;padding:0 .02em}
+.v{font-family:var(--mathx);font-style:italic;font-weight:500;padding:0 .06em 0 .03em;font-size:1.08em}
 .mathLtr,.mathInline{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--math);font-weight:500}
 .app{min-height:100vh;padding:10px 20px 28px}
 
@@ -35,7 +37,7 @@ body{overflow-x:hidden}
 .logo{width:150px;height:auto;display:block}
 .headerCenter{text-align:center;direction:rtl}
 .title{margin:0;color:var(--burg);font-size:30px;font-weight:700;line-height:1.1}
-.subtitle{margin:2px 0 0;font-size:16px;font-weight:400;color:var(--muted)}
+.subtitle{margin:3px 0 0;font-size:19px;font-weight:600;color:var(--blue)}
 .headerActions{justify-self:end;display:flex;gap:8px;align-items:center;direction:rtl}
 .artBtn{border:0;padding:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none;text-decoration:none}
 .artBtn img{display:block;width:100%;height:100%;object-fit:fill}
@@ -80,6 +82,12 @@ body{overflow-x:hidden}
 .lives i{width:20px;height:20px;border-radius:50%;background:var(--burg);display:block;transition:background .3s,transform .3s}
 .lives i.lost{background:#e7e1d6;transform:scale(.8)}
 .statCard.hit .statIcon{animation:heartHit .45s ease}
+.statCard.gain .statIcon{animation:heartGain .6s ease}
+@keyframes heartGain{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.refillHint{font-size:13px;color:var(--muted);margin-top:4px;grid-column:2}
+.statValue.newRec{color:var(--green)}
+.newRecTag{display:none;font-size:13px;font-weight:700;color:#fff;background:var(--green);border-radius:99px;padding:1px 9px;margin-inline-start:6px;vertical-align:middle}
+.newRecTag.show{display:inline-block}
 @keyframes heartHit{0%{transform:scale(1)}40%{transform:scale(.82)}100%{transform:scale(1)}}
 .tipCard{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px;line-height:1.5;color:var(--muted)}
 
@@ -88,11 +96,11 @@ body{overflow-x:hidden}
 .equationBox{text-align:center}
 .levelBadge{display:inline-block;font-size:15px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .levelBadge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;vertical-align:middle;background:var(--burg)}
-.equation{font-family:var(--math);font-size:60px;font-weight:500;color:var(--blue);direction:ltr;unicode-bidi:isolate;margin:6px 0 10px;white-space:nowrap;line-height:1.35;word-spacing:.08em}
+.equation{font-family:var(--math);font-size:58px;font-weight:600;color:var(--blue);direction:ltr;unicode-bidi:isolate;margin:6px 0 10px;white-space:nowrap;line-height:1.35;word-spacing:.08em}
 .instruction{font-size:20px;font-weight:600;margin-bottom:8px}
 .answerRow{display:flex;justify-content:center;align-items:center;gap:12px;direction:ltr;margin:4px 0 6px}
 .answerRow .actionBtn{display:none}                 /* מאשרים ב־Enter או בכפתור „אישור” של המקלדת */
-.answerLabel{font-family:var(--math);font-size:38px;font-weight:500;color:var(--blue);white-space:nowrap}
+.answerLabel{font-family:var(--math);font-weight:600;font-size:38px;font-weight:500;color:var(--blue);white-space:nowrap}
 .answerInput{width:190px;border:2px solid #cfd9e4;border-radius:14px;padding:6px 14px;text-align:center;font-family:var(--math);font-size:34px;font-weight:500;color:var(--blue);direction:ltr;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
 .answerInput:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(23,54,94,.10)}
 .answerInput:disabled{background:var(--soft)}
@@ -105,18 +113,22 @@ body{overflow-x:hidden}
 .timerSec{font-weight:700;font-size:20px;min-width:44px;text-align:center;color:var(--blue);font-variant-numeric:tabular-nums}
 .timerSec.low{color:var(--burg)}
 
-.feedback{min-height:30px;margin-top:12px;text-align:center;font-size:18px;font-weight:600;opacity:0;transition:.2s}
+.feedback{min-height:30px;margin:12px auto 0;max-width:640px;text-align:center;font-size:18px;font-weight:600;line-height:1.6;opacity:0;transition:.2s}
+.feedback .sub{display:block;margin:8px auto 2px;padding:10px 14px;border-radius:14px;background:#fbf3f7;border:1px solid #ecd3e0;color:var(--blue);font-weight:400;font-size:17px}
+.feedback .sub b{font-weight:700}
+.feedback .num{font-family:var(--math);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .feedback.show{opacity:1}
 .feedback.good{color:#3c7d4f} .feedback.bad{color:var(--burg)} .feedback.warn{color:#9a6a1c}
 .answerShown{font-family:var(--math);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:1.25em;color:var(--blue);margin-inline-start:4px}
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.7em;line-height:1.05;margin:0 .08em}
-.frac>span:first-child{border-bottom:.07em solid currentColor;padding:0 .12em}
-.frac>span:last-child{padding:0 .12em}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:.22em;font-size:.72em;line-height:1.1;margin:0 .1em}
+.frac>span:first-child{border-bottom:.075em solid currentColor;padding:0 .15em .04em}
+.frac>span:last-child{padding:.04em .15em 0}
 
 .nextRow{display:none;margin:14px auto 4px;max-width:640px;padding:12px 16px;background:var(--soft);border-radius:16px;direction:rtl}
 .nextRow.visible{display:flex!important;align-items:center;justify-content:space-between;gap:16px}
 .nextSolvedText{display:flex;flex-direction:column;gap:2px;text-align:right}
 .nextSolvedText strong{font-size:18px;font-weight:700;color:var(--burg)}
+.nextRow.last{background:#fbeef4;border:1px solid #ecc6d8}
 .nextSolvedText span{font-size:15px;color:var(--muted)}
 .nextBtn{width:210px;height:56px;color:#fff;font-weight:700;font-size:19px;flex:none}
 .nextBtn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
@@ -141,10 +153,16 @@ body{overflow-x:hidden}
 /* מסך פתיחה וסיום */
 .introOverlay{position:fixed;inset:0;background:rgba(23,54,94,.78);display:flex;align-items:center;justify-content:center;z-index:120;padding:16px}
 .introCard{width:min(720px,96%);max-height:96vh;overflow:auto;background:#fff;border-radius:24px;padding:22px 28px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.introArt{display:block;width:min(340px,76%);height:auto;margin:0 auto 4px}
+.introArt{display:block;width:min(420px,86%);height:auto;margin:0 auto 8px;border-radius:18px}
+.startBtn{width:220px;height:64px;margin:6px auto 4px}
+.startBtn img{object-fit:contain}
+.introBest{font-size:15px;font-weight:600;color:var(--burg);min-height:20px;margin-top:4px}
+.timedLink{display:none;margin:8px auto 0;border:1px solid var(--line);background:var(--soft);color:var(--blue);border-radius:12px;padding:8px 16px;font-weight:600;font-size:16px;cursor:pointer;align-items:center;gap:8px}
+.timedLink.show{display:inline-flex}
+.timedLink img{width:26px;height:26px}
 .introTitle{font-size:32px;font-weight:700;color:var(--burg);margin:0}
 .introSub{font-size:17px;color:var(--muted);margin:2px 0 12px}
-.introList{max-width:540px;margin:0 auto 14px;padding-inline-start:20px;text-align:right;font-size:17px;line-height:1.7}
+.introList{max-width:520px;margin:4px auto 10px;padding-inline-start:20px;text-align:right;font-size:18px;line-height:1.75}
 .introMini{margin-top:10px;font-size:14px;color:var(--muted)}
 .modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:4px auto 6px}
 .modeCard{border:1px solid var(--line);border-radius:18px;padding:14px 12px 14px;background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -158,13 +176,23 @@ body{overflow-x:hidden}
 .overlay{position:fixed;inset:0;background:rgba(23,54,94,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 .overlay.show{display:flex}
 .resultCard{width:min(620px,96%);max-height:96vh;overflow:auto;background:#fff;border-radius:24px;padding:20px 26px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.resultIcon img{display:block;width:min(300px,72%);height:auto;margin:0 auto}
+.resultIcon img{display:block;width:auto;max-width:72%;max-height:210px;height:auto;margin:0 auto}
+.resultIcon.rec img{max-width:80%;max-height:230px;border-radius:16px}
 .resultTitle{font-size:30px;font-weight:700;color:var(--burg);margin-top:4px}
 .bigCount{font-size:60px;font-weight:700;color:var(--blue);line-height:1;margin:6px 0 0;font-variant-numeric:tabular-nums}
 .resultText{font-size:17px;line-height:1.5;color:var(--muted);margin:2px 0}
 .methodMsg{font-size:18px;font-weight:600;color:var(--blue);line-height:1.55;margin:10px auto 4px;max-width:520px}
-.lastEq{margin:10px auto 14px;max-width:520px;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7;color:var(--blue)}
-.lastEq .m{font-family:var(--math);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:24px;color:var(--blue);white-space:nowrap}
+.lastEq{margin:10px auto 14px;max-width:540px;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.6;color:var(--blue);text-align:right}
+.lastEq .head{font-weight:700;margin-bottom:6px;text-align:center}
+.missRow{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:6px 4px;border-top:1px solid var(--line)}
+.missRow:first-of-type{border-top:0}
+.missNum{width:26px;height:26px;border-radius:50%;background:var(--burg);color:#fff;font-weight:700;display:grid;place-items:center;grid-row:1 / 3;font-size:15px}
+.missRow .eqLine{text-align:center}
+.missRow .ans{font-size:15px;color:var(--muted);text-align:center}
+.timedOffer{display:none;margin:4px auto 12px;max-width:520px;padding:10px 14px;border-radius:14px;background:#f2faf4;border:1px solid #b9ddc2;font-size:17px;font-weight:600;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.timedOffer.show{display:flex}
+.timedOffer button{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;padding:8px 16px;cursor:pointer}
+.lastEq .m{font-family:var(--math);font-weight:600;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:24px;color:var(--blue);white-space:nowrap}
 .resultGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 14px}
 .resultStat{background:var(--soft);border-radius:14px;padding:10px 6px;font-size:14px;color:var(--muted)}
 .resultStat strong{display:block;font-size:24px;font-weight:700;color:var(--blue);direction:ltr}
@@ -191,7 +219,7 @@ body{overflow-x:hidden}
   .statsPanel{order:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 8px}
   .statCard{grid-template-columns:1fr;grid-template-rows:auto;text-align:center;justify-items:center;border:0;padding:6px 0;row-gap:2px}
   .statIcon{grid-row:auto} .statIcon img{width:28px;height:28px} .statLabel{font-size:12px} .statValue{font-size:20px;text-align:center} .tipCard{display:none}
-  .lives{justify-content:center} .lives i{width:15px;height:15px}
+  .lives{justify-content:center} .lives i{width:15px;height:15px} .refillHint{display:none}
   .workPanel{padding:16px 10px;min-height:0} .equation{font-size:42px} .instruction{font-size:17px}
   .answerLabel{font-size:30px} .answerInput{width:150px;font-size:28px}
   .timerBar{width:170px}
@@ -211,7 +239,7 @@ body{overflow-x:hidden}
     <div class="logoWrap"><img class="logo" src="assets/LOGO%20Prisming.svg" alt="Prisming"></div>
     <div class="headerCenter">
       <h1 class="title">כמה רחוק תגיע?</h1>
-      <p class="subtitle">מוצאים את הפתרון של המשוואה – בלי שיטה, רק בראש</p>
+      <p class="subtitle">כמה משוואות תצליחו לפתור בראש?</p>
     </div>
     <div class="headerActions">
       <button id="soundToggle" class="artBtn soundBtn" aria-label="השתק צלילים" title="השתק צלילים" aria-pressed="true"><img src="assets/speaker_circle.svg" alt=""></button>
@@ -237,6 +265,7 @@ body{overflow-x:hidden}
         <div class="statIcon"><img src="assets/heart_circle.svg" alt=""></div>
         <div class="statLabel">חיים</div>
         <div class="lives" aria-hidden="true"><i></i><i></i><i></i><span id="heartNum" hidden>3</span></div>
+        <div class="refillHint">5 נכונות ברצף מחזירות לב</div>
       </div>
       <div class="statCard time">
         <div class="statIcon"><img src="assets/clock_circle.svg" alt=""></div>
@@ -245,7 +274,7 @@ body{overflow-x:hidden}
       </div>
       <div class="statCard best">
         <div class="statIcon"><img src="assets/trophy_circle.svg" alt=""></div>
-        <div class="statLabel">השיא שלך</div>
+        <div class="statLabel">השיא שלך <span id="newRecTag" class="newRecTag">שיא חדש!</span></div>
         <div id="bestLive" class="statValue">0</div>
       </div>
       <div class="tipCard">אפשר לכתוב מספר שלם, שלילי, שבר <span class="mathLtr">5/2</span> או עשרוני <span class="mathLtr">2.5</span>.</div>
@@ -262,7 +291,7 @@ body{overflow-x:hidden}
           </div>
           <div class="instruction">מה הפתרון?</div>
           <div class="answerRow">
-            <label for="answerInput" class="answerLabel"><i class="v">x</i> =</label>
+            <label for="answerInput" class="answerLabel"><i class="v">x</i> <span class="op">=</span></label>
             <input id="answerInput" class="answerInput" autocomplete="off" inputmode="text" aria-label="הפתרון x">
             <button id="checkBtn" class="artBtn actionBtn" aria-label="בדוק"><img src="assets/button_blank_rect.svg" alt=""><span>בדוק</span></button>
           </div>
@@ -297,7 +326,6 @@ body{overflow-x:hidden}
 
           <button class="key confirm" data-action="confirm">אישור</button>
         </div>
-        <div class="footerGoal">המשחק ממשיך עד 3 טעויות. כמה רחוק תגיעו?</div>
       </div>
     </section>
   </main>
@@ -310,42 +338,28 @@ body{overflow-x:hidden}
     <div class="introSub">מוצאים את <span class="mathLtr"><i class="v">x</i></span> בכל משוואה – בלי לכתוב שלבי פתרון</div>
     <ul class="introList">
       <li>בכל פעם מופיעה <strong>משוואה אחת</strong>. כותבים רק את הפתרון: <span class="mathLtr"><i class="v">x</i> = ?</span></li>
-      <li>המשוואות מתחילות קלות ונעשות <strong>קשות יותר ויותר</strong>: מספרים גדולים, שליליים, שברים וכמה פעולות.</li>
-      <li>יש <strong>3 חיים</strong>. כל טעות מורידה חיים אחד. אחרי 3 טעויות המשחק נגמר.</li>
-      <li>כל משוואה שפתרתם מקדמת את הרץ. <strong>הדגל</strong> מסמן את השיא שלכם – נסו לעבור אותו.</li>
+      <li>המשוואות נעשות <strong>קשות יותר ויותר</strong>. כל משוואה שנפתרה מקדמת את הרץ.</li>
+      <li>יש <strong>3 לבבות</strong>. טעות מורידה לב, ו־<strong>5 תשובות נכונות ברצף</strong> מחזירות לב.</li>
     </ul>
-    <div class="modeGrid">
-      <div class="modeCard">
-        <img class="modeIcon" src="assets/clock_circle.svg" alt="">
-        <div class="modeTitle">עם הגבלת זמן</div>
-        <div class="modeText">לכל משוואה יש זמן קצוב. נגמר הזמן – יורד חיים.</div>
-        <button id="startTimed" class="artBtn modeBtn" aria-label="התחל משחק עם הגבלת זמן"><img src="assets/button_blank_rect.svg" alt=""><span>התחל עם שעון</span></button>
-        <div id="bestTimed" class="modeBest"></div>
-      </div>
-      <div class="modeCard">
-        <img class="modeIcon" src="assets/trophy_circle.svg" alt="">
-        <div class="modeTitle">בלי הגבלת זמן</div>
-        <div class="modeText">חושבים כמה שרוצים. הזמן רק נמדד.</div>
-        <button id="startFree" class="artBtn modeBtn" aria-label="התחל משחק בלי הגבלת זמן"><img src="assets/button_blank_rect.svg" alt=""><span>התחל בלי שעון</span></button>
-        <div id="bestFree" class="modeBest"></div>
-      </div>
-    </div>
-    <div class="introMini">אפשר לחזור למסך הבית או לסיים את המשחק מהכפתורים למעלה.</div>
+    <button id="startFree" class="artBtn startBtn" aria-label="התחל משחק"><img src="assets/button_start_rect.svg" alt=""></button>
+    <div id="bestFree" class="introBest"></div>
+    <button id="startTimed" class="timedLink" type="button"><img src="assets/clock_circle.svg" alt="">משחק עם הגבלת זמן<span id="bestTimed"></span></button>
   </div>
 </div>
 
 <div id="overlay" class="overlay">
   <div class="resultCard">
-    <div class="resultIcon"><img src="assets/finish.webp" alt=""></div>
+    <div id="resultIcon" class="resultIcon"><img id="resultImg" src="assets/finish.webp" alt=""></div>
     <div id="resultTitle" class="resultTitle">הגעת רחוק!</div>
     <div id="bigCount" class="bigCount">0</div>
     <div id="bigCountLabel" class="resultText">משוואות נפתרו</div>
     <p id="methodMsg" class="methodMsg"></p>
+    <div id="timedOffer" class="timedOffer"><span>יפה מאוד! רוצים לנסות עם הגבלת זמן?</span><button id="offerTimed" type="button">משחק עם שעון</button></div>
     <div id="lastEq" class="lastEq"></div>
     <div class="resultGrid four">
       <div class="resultStat"><strong id="rTotal">00:00</strong>זמן כולל</div>
       <div class="resultStat"><strong id="rAvg">—</strong>ממוצע למשוואה</div>
-      <div class="resultStat"><strong id="rStreak">0</strong>רצף הכי ארוך</div>
+      <div class="resultStat"><strong id="rStreak">0</strong>הרצף הארוך ביותר</div>
       <div class="resultStat"><strong id="rBest">0</strong>השיא שלך</div>
     </div>
     <p id="recordText2" class="recordLine"></p>
@@ -397,7 +411,7 @@ body{overflow-x:hidden}
     return {neg, html: isX ? (a.eq(1)?'x':absHTML(a)+'x') : absHTML(a)}; };
 
   // x נטוי כמו בספר לימוד: עוטפים כל x שבטקסט (לא בתוך תגיות HTML)
-  const ix = html => html.replace(/(^|>)([^<]+)/g, (m, a, t) => a + t.replace(/x/g, '<i class="v">x</i>'));
+  const ix = html => html.replace(/(^|>)([^<]+)/g, (m, a, t) => a + t.replace(/x|[=+−()·]/g, c => c==='x' ? '<i class="v">x</i>' : `<span class="op">${c}</span>`));
 
   // ===== מחולל משוואות =====
   const R=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
@@ -405,63 +419,69 @@ body{overflow-x:hidden}
   const nz=(lo,hi)=>{let v;do{v=R(lo,hi)}while(v===0);return v};
 
   // כל תבנית מחזירה {html, x (F), steps}; steps – מספר הפעולות בשיטה המסודרת
+  const L=(a,b)=>v=>toF(a).mul(v).add(b);              // ax + b
+  const C=k=>()=>toF(k);
+  const ev=(lf,rf)=>v=>[lf(v),rf(v)];
   const TEMPLATES={
-    addR(){ const x=R(1,12),b=R(1,9); return {html:`x + ${b} = ${x+b}`,x:new F(x),steps:1}; },
-    addL(){ const x=R(1,15),b=R(1,12); return {html:`${b} + x = ${x+b}`,x:new F(x),steps:1}; },
-    sub(){ const x=R(1,15),b=R(1,9); return {html:`x − ${b} = ${x-b<0?'−'+(b-x):x-b}`,x:new F(x),steps:1}; },
-    mul(){ const x=R(2,10),a=R(2,9); return {html:`${a}x = ${a*x}`,x:new F(x),steps:1}; },
-    div(){ const x0=R(1,9),a=R(2,6); const x=a*x0; return {html:`${fracHTML('x',a)} = ${x0}`,x:new F(x),steps:1}; },
+    addR(){ const x=R(1,12),b=R(1,9); return {html:`x + ${b} = ${x+b}`,x:new F(x),ev:ev(L(1,b),C(x+b))}; },
+    addL(){ const x=R(1,15),b=R(1,12); return {html:`${b} + x = ${x+b}`,x:new F(x),ev:ev(L(1,b),C(x+b))}; },
+    sub(){ const x=R(1,15),b=R(1,9); return {html:`x − ${b} = ${x-b<0?'−'+(b-x):x-b}`,x:new F(x),ev:ev(L(1,-b),C(x-b))}; },
+    mul(){ const x=R(2,10),a=R(2,9); return {html:`${a}x = ${a*x}`,x:new F(x),ev:ev(L(a,0),C(a*x))}; },
+    div(){ const x0=R(1,9),a=R(2,6); const x=a*x0; return {html:`${fracHTML('x',a)} = ${x0}`,x:new F(x),ev:ev(L(new F(1,a),0),C(x0))}; },
     twoStep(){ const x=R(1,10),a=R(2,7),b=nz(-12,12); const d=a*x+b;
-      return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(d)}`,x:new F(x),steps:2}; },
-    bigAdd(){ const x=R(20,150),b=R(17,99); return pick([
-      {html:`x + ${b} = ${x+b}`,x:new F(x),steps:1},
-      {html:`x − ${b} = ${x-b<0?'−'+(b-x):x-b}`,x:new F(x),steps:1}]); },
-    bigMul(){ const x=R(11,25),a=R(11,19); return {html:`${a}x = ${a*x}`,x:new F(x),steps:1}; },
+      return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(d)}`,x:new F(x),ev:ev(L(a,b),C(d))}; },
     negSimple(){ const x=-R(1,12),b=R(2,15); return pick([
-      {html:`x + ${b} = ${numHTML(x+b)}`,x:new F(x),steps:1},
-      {html:`x − ${b} = ${numHTML(x-b)}`,x:new F(x),steps:1}]); },
-    negMul(){ const x=nz(-10,10),a=-R(2,9); return {html:`${xTerm(a)} = ${numHTML(a*x)}`,x:new F(x),steps:1}; },
+      {html:`x + ${b} = ${numHTML(x+b)}`,x:new F(x),ev:ev(L(1,b),C(x+b))},
+      {html:`x − ${b} = ${numHTML(x-b)}`,x:new F(x),ev:ev(L(1,-b),C(x-b))}]); },
+    negMul(){ const x=nz(-10,10),a=-R(2,9); return {html:`${xTerm(a)} = ${numHTML(a*x)}`,x:new F(x),ev:ev(L(a,0),C(a*x))}; },
     negTwo(){ const x=nz(-10,10),a=nz(-8,8),b=nz(-20,20); if(Math.abs(a)===1) return TEMPLATES.negTwo(); const d=a*x+b;
-      return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(d)}`,x:new F(x),steps:2}; },
-    constFirst(){ const x=nz(-9,12),b=R(5,20); return {html:`${b} − x = ${numHTML(b-x)}`,x:new F(x),steps:2}; },
+      return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(d)}`,x:new F(x),ev:ev(L(a,b),C(d))}; },
+    constFirst(){ const x=nz(-9,12),b=R(5,20); return {html:`${b} − x = ${numHTML(b-x)}`,x:new F(x),ev:ev(L(-1,b),C(b-x))}; },
     paren(){ const x=nz(-6,10),a=R(2,6),b=nz(-9,9); const d=a*(x+b);
-      return {html:`${a}(x ${b<0?'−':'+'} ${Math.abs(b)}) = ${numHTML(d)}`,x:new F(x),steps:2}; },
+      return {html:`${a}(x ${b<0?'−':'+'} ${Math.abs(b)}) = ${numHTML(d)}`,x:new F(x),ev:ev(L(a,a*b),C(d))}; },
+    // כינוס איברים באגף אחד: 2x + 3 + 3x − 1 = 17
+    likeOne(){ const a=R(1,5),c=R(1,5),x=nz(-6,9),b=nz(-9,9),d=nz(-9,9); const r=(a+c)*x+b+d;
+      return {html:`${joinTerms([T(a,true),T(b),T(c,true),T(d)])} = ${numHTML(r)}`,x:new F(x),ev:ev(L(a+c,b+d),C(r))}; },
     bothSides(){ let a,c; do{a=nz(-9,9);c=nz(-9,9)}while(a===c); const x=nz(-8,10),b=nz(-15,15); const d=(a-c)*x+b;
       if(d===0) return TEMPLATES.bothSides();
-      return {html:`${joinTerms([T(a,true),T(b)])} = ${joinTerms([T(c,true),T(d)])}`,x:new F(x),steps:Math.abs(a-c)===1?2:3}; },
+      return {html:`${joinTerms([T(a,true),T(b)])} = ${joinTerms([T(c,true),T(d)])}`,x:new F(x),ev:ev(L(a,b),L(c,d))}; },
+    // כינוס איברים בשני האגפים: x + 7 + 2x + 2 = 5x + 1
+    likeBoth(){ let a,c,e; do{a=R(1,5);c=R(1,5);e=R(1,7)}while(a+c===e); const x=nz(-6,8),b=R(1,9),d=nz(-9,9); const f=(a+c-e)*x+b+d;
+      if(f===0) return TEMPLATES.likeBoth();
+      return {html:`${joinTerms([T(a,true),T(b),T(c,true),T(d)])} = ${joinTerms([T(e,true),T(f)])}`,x:new F(x),ev:ev(L(a+c,b+d),L(e,f))}; },
     fracAns(){ const a=R(2,6); let n; do{n=nz(-25,25)}while(n%a===0); const x=new F(n,a);
       return pick([
-        {html:`${a}x = ${numHTML(n)}`,x,steps:1},
-        (()=>{const b=nz(-9,9); return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(n+b)}`,x,steps:2};})()
+        {html:`${a}x = ${numHTML(n)}`,x,ev:ev(L(a,0),C(n))},
+        (()=>{const b=nz(-9,9); return {html:`${joinTerms([T(a,true),T(b)])} = ${numHTML(n+b)}`,x,ev:ev(L(a,b),C(n+b))};})()
       ]); },
     fracCoef(){ const a=R(2,5),x0=nz(-6,8),b=nz(-9,9); const x=a*x0;
-      return {html:`${fracHTML('x',a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${numHTML(x0+b)}`,x:new F(x),steps:2}; },
+      return {html:`${fracHTML('x',a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${numHTML(x0+b)}`,x:new F(x),ev:ev(L(new F(1,a),b),C(x0+b))}; },
     twoFracs(){ const p=pick([[2,3],[2,4],[3,4],[2,5],[3,6],[4,6]]); const l=p[0]*p[1]/gcd(p[0],p[1]); const k=nz(-4,6); const x=l*k;
       const rhs=new F(x,p[0]).add(new F(x,p[1]));
-      return {html:`${fracHTML('x',p[0])} + ${fracHTML('x',p[1])} = ${numHTML(rhs)}`,x:new F(x),steps:3}; },
+      return {html:`${fracHTML('x',p[0])} + ${fracHTML('x',p[1])} = ${numHTML(rhs)}`,x:new F(x),ev:ev(L(new F(1,p[0]).add(new F(1,p[1])),0),C(rhs))}; },
     decimals(){ const a=pick([0.5,1.5,2.5,0.2,0.4,1.2]),x=nz(-8,12),b=pick([0.3,1.2,2.5,-0.7,-1.5,3.6]);
-      const d=Math.round((a*x+b)*100)/100;
-      return {html:`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${d<0?'−'+Math.abs(d):d}`,x:new F(x),steps:2}; },
+      const aF=new F(Math.round(a*10),10),bF=new F(Math.round(b*10),10),dF=aF.mul(x).add(bF),d=dF.n/dF.d;
+      return {html:`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${d<0?'−'+Math.abs(d):d}`,x:new F(x),ev:ev(L(aF,bF),C(dF))}; },
     bothFrac(){ let a,c; do{a=nz(-9,9);c=nz(-9,9)}while(Math.abs(a-c)<2); const b=nz(-15,15); let n; do{n=nz(-30,30)}while(n%(a-c)===0);
       const x=new F(n,a-c); const d=n+b; // (a−c)x = n  →  ax + b = cx + (n+b)
-      return {html:`${joinTerms([T(a,true),T(b)])} = ${joinTerms([T(c,true),T(d)])}`,x,steps:3}; },
-    bigBoth(){ let a,c; do{a=R(11,40);c=R(2,30)}while(a===c); const x=nz(-15,25),b=nz(-90,90); const d=(a-c)*x+b;
-      return {html:`${joinTerms([T(a,true),T(b)])} = ${joinTerms([T(c,true),T(d)])}`,x:new F(x),steps:3}; },
+      return {html:`${joinTerms([T(a,true),T(b)])} = ${joinTerms([T(c,true),T(d)])}`,x,ev:ev(L(a,b),L(c,d))}; },
     parenBoth(){ const a=R(2,5),b=nz(-6,6),c=nz(-7,7); if(c===a) return TEMPLATES.parenBoth(); const x=nz(-8,8); const d=a*(x+b)-c*x;
-      return {html:`${a}(x ${b<0?'−':'+'} ${Math.abs(b)}) = ${joinTerms([T(c,true),T(d)])}`.replace(/ \+ 0$/,'').replace(/ − 0$/,''),x:new F(x),steps:3}; }
+      if(d===0) return TEMPLATES.parenBoth();
+      return {html:`${a}(x ${b<0?'−':'+'} ${Math.abs(b)}) = ${joinTerms([T(c,true),T(d)])}`,x:new F(x),ev:ev(L(a,a*b),L(c,d))}; }
   };
 
-  // שלבי קושי לפי מספר המשוואות שכבר נפתרו
+  // שלבי קושי לפי מספר המשוואות שכבר נפתרו.
+  // המספרים נשארים קטנים: מה שמקשה הוא המבנה (x בשני האגפים, סוגריים, כינוס, שברים), לא חשבון כבד.
   const STAGES=[
     {upTo:3,  pool:['addR','addL']},
     {upTo:7,  pool:['addR','addL','sub','mul']},
-    {upTo:11, pool:['mul','div','twoStep','sub']},
-    {upTo:15, pool:['bigAdd','bigMul','twoStep','negSimple']},
-    {upTo:19, pool:['negMul','negTwo','constFirst','twoStep']},
-    {upTo:23, pool:['paren','bothSides','negTwo','constFirst']},
-    {upTo:27, pool:['fracAns','fracCoef','bothSides','paren']},
-    {upTo:31, pool:['twoFracs','decimals','bothFrac','parenBoth','fracAns']},
-    {upTo:Infinity, pool:['bothFrac','bigBoth','parenBoth','twoFracs','decimals']}
+    {upTo:10, pool:['mul','div','twoStep','sub']},
+    {upTo:13, pool:['twoStep','negSimple','negMul','constFirst']},
+    {upTo:16, pool:['negTwo','constFirst','likeOne','paren']},
+    {upTo:20, pool:['bothSides','likeOne','paren','fracCoef']},
+    {upTo:24, pool:['bothSides','likeBoth','fracAns','fracCoef','paren']},
+    {upTo:28, pool:['likeBoth','parenBoth','twoFracs','bothFrac','decimals']},
+    {upTo:Infinity, pool:['bothFrac','likeBoth','parenBoth','twoFracs','decimals']}
   ];
   const stageOf=n=>STAGES.findIndex(s=>n<=s.upTo);
 
@@ -503,7 +523,9 @@ body{overflow-x:hidden}
   // ===== מצב המשחק =====
   const LIVES=3;
   const RACE_URL=''; // קישור למרוץ המשוואות (למשל https://.../Equation-Race/). ריק = הכפתור מוסתר.
-  let mode='free', solved=0, lives=LIVES, streak=0, bestStreak=0, current=null, lastMissed=null;
+  const REFILL=5;            // תשובות נכונות ברצף שמחזירות לב
+  const TIMED_OFFER=20;      // מי שפתר לפחות כך משוואות בלי שעון – מקבל הצעה לנסות עם שעון
+  let mode='free', solved=0, lives=LIVES, streak=0, bestStreak=0, current=null, missed=[], refillRun=0, prevBest=0;
   let running=false, awaitingNext=false, locked=false;
   let qStart=0, totalMs=0, segStart=null, tickInt=null, limitSec=0, advanceTimer=null;
 
@@ -525,7 +547,7 @@ body{overflow-x:hidden}
     q('heartNum').textContent=lives;
     q('hearts').querySelectorAll('.lives i').forEach((d,i)=>d.classList.toggle('lost',i>=lives));
     q('hearts').setAttribute('aria-label',`${lives} חיים`);
-    if(hit){ const h=q('hearts'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); }
+    if(hit){ const h=q('hearts'); h.classList.remove('hit','gain'); void h.offsetWidth; h.classList.add(hit==='gain'?'gain':'hit'); }
   }
   function showFeedback(kind,html){ feedback.innerHTML=html; feedback.className='feedback show '+kind; }
 
@@ -545,7 +567,7 @@ body{overflow-x:hidden}
   const WIN=10;
   let trackBase=-1;
   function updateTrack(){
-    const base=Math.floor(solved/WIN)*WIN, best=getBest(mode), runner=q('runner');
+    const base=Math.floor(solved/WIN)*WIN, best=running?prevBest:getBest(mode), runner=q('runner');
     if(base!==trackBase){
       trackBase=base;
       q('marks').innerHTML=[0,5,10].map(k=>`<span style="left:${100-k*10}%">${base+k}</span>`).join('');
@@ -556,7 +578,10 @@ body{overflow-x:hidden}
     const showFlag=best>0 && best>=base && best<=base+WIN && running;
     ['recFlag','recTag'].forEach(id=>{ q(id).classList.toggle('show',showFlag); q(id).style.left=(100-(best-base)/WIN*100)+'%'; });
     q('solvedCount').textContent=solved;
-    q('recordText').textContent=best>0?`השיא שלך: ${best}`:'';
+    const newRec=running&&prevBest>0&&solved>prevBest;
+    q('recordText').textContent=newRec?'שיא חדש!':(best>0?`השיא שלך: ${best}`:'');
+    q('bestLive').textContent=running?Math.max(prevBest,solved):getBest(mode);
+    q('bestLive').classList.toggle('newRec',newRec); q('newRecTag').classList.toggle('show',newRec&&prevBest>0);
   }
 
   function nextEquation(){
@@ -590,23 +615,39 @@ body{overflow-x:hidden}
     if(v.eq(current.x)){
       lockQuestion();
       solved++; streak++; bestStreak=Math.max(bestStreak,streak); updateTrack();
-      showFeedback('good',`✓ נכון! <span class="answerShown">${answerHTML(current.x)}</span>`);
+      let msg=`✓ נכון! <span class="answerShown">${answerHTML(current.x)}</span>`;
+      refillRun++;
+      if(lives<LIVES && refillRun>=REFILL){ lives++; refillRun=0; renderHearts('gain'); msg+=`<br>${REFILL} תשובות נכונות ברצף – הרווחתם לב!`; }
+      showFeedback('good',msg);
       playSound('correct');
       advanceTimer=setTimeout(()=>{ if(running) nextEquation(); },1100);
-    } else miss(`✗ לא נכון. הפתרון הוא <span class="answerShown">${answerHTML(current.x)}</span>`);
+    } else miss(v);
   }
 
-  function timeUp(){ if(locked) return; miss(`הזמן נגמר. הפתרון הוא <span class="answerShown">${answerHTML(current.x)}</span>`); }
+  function timeUp(){ if(locked) return; miss(null); }
 
-  function miss(msg){
+  // משוב הצבה: מציבים את התשובה של התלמיד בשני האגפים ומראים שהם שונים
+  const val=f=>`<span class="num">${numHTML(f)}</span>`;
+  function substitution(v){
+    try{
+      const [l,r]=current.ev(v);
+      return `<span class="sub">בדיקה בהצבה של <span class="num">${answerHTML(v)}</span>:<br>`+
+             `אגף שמאל שווה ${val(l)}, ואגף ימין שווה ${val(r)} – <b>האגפים לא שווים</b>.</span>`;
+    }catch(e){ return ''; }
+  }
+  function miss(v){
     lockQuestion();
-    lives--; streak=0; lastMissed=current; renderHearts(true);
+    lives--; streak=0; refillRun=0; missed.push({eq:current,answer:v}); renderHearts(true);
     { const r=q('runner'); r.classList.remove('trip'); void r.offsetWidth; r.classList.add('trip'); }
-    showFeedback('bad',msg);
+    const head=v?'✗ לא נכון.':'הזמן נגמר.';
+    showFeedback('bad',`${head}${v?substitution(v):'<br>'}הפתרון הוא <span class="answerShown">${answerHTML(current.x)}</span>`);
     playSound('wrong');
-    if(lives<=0){ advanceTimer=setTimeout(()=>finishGame(true),1500); return; }
+    if(lives<=0){ advanceTimer=setTimeout(()=>finishGame(true),2600); return; }
     awaitingNext=true;
-    q('nextTitle').textContent=lives===1?'נשאר חיים אחד':'נשארו '+lives+' חיים';
+    const last=lives===1;
+    q('nextRow').classList.toggle('last',last);
+    q('nextTitle').textContent=last?'הזדמנות אחרונה – הפסילה הבאה תעצור את המשחק!':`נשארו ${lives} לבבות`;
+    q('nextSub').textContent=last?`${REFILL} תשובות נכונות ברצף יחזירו לב.`:'כשתהיו מוכנים, עברו למשוואה הבאה.';
     q('nextRow').classList.add('visible'); q('nextRow').setAttribute('aria-hidden','false');
     setTimeout(()=>q('nextQuestion').focus({preventScroll:true}),120);
   }
@@ -615,28 +656,35 @@ body{overflow-x:hidden}
     if(!running) return;
     running=false; clearTimeout(advanceTimer); stopClock();
     q('nextRow').classList.remove('visible');
-    const prevBest=getBest(mode);
     const isRecord=solved>prevBest;
     if(isRecord) store.set(bestKey(mode),String(solved));
     const best=Math.max(prevBest,solved);
     const total=totalMs/1000;
+    // איור: חגיגה רק בשיא אישי חדש; אחרת – עצירה רגועה
+    const celebrate=isRecord&&prevBest>0;   // חגיגה רק כששוברים שיא קודם
+    q('resultImg').src=celebrate?'assets/record.webp':'assets/finish.webp';
+    q('resultIcon').classList.toggle('rec',celebrate);
     q('bigCount').textContent=solved;
-    q('bigCountLabel').textContent=solved===1?'משוואה נפתרה':'משוואות נפתרו';
-    q('resultTitle').textContent=byLives?`הגעת עד משוואה ${solved+1}!`:'סיימת את המשחק';
-    q('methodMsg').textContent = solved>0
-      ? `ניחשת בהצלחה ${solved} ${solved===1?'משוואה':'משוואות'} בלי שיטה כתובה. ככל שהמשוואות מסתבכות, ניחוש כבר לא מספיק – עכשיו הזמן לעבור לראות את השיטה לפתרון משוואות.`
-      : 'עכשיו הזמן לעבור לראות את השיטה לפתרון משוואות.';
-    if(lastMissed){
-      q('lastEq').innerHTML=`המשוואה שעצרה אותך: <span class="m">${ix(lastMissed.html)}</span><br>`+
-        `הפתרון: <span class="m">${answerHTML(lastMissed.x)}</span><br>`+
-        `בשיטה מסודרת פותרים אותה ב־${lastMissed.steps===1?'צעד אחד':lastMissed.steps+' צעדים'} בלבד.`;
+    q('bigCountLabel').textContent=solved===1?'משוואה נפתרה בהצלחה':'משוואות נפתרו בהצלחה';
+    q('resultTitle').textContent=byLives?`הגעת עד משוואה ${solved+1}`:'המשחק הסתיים';
+    q('methodMsg').textContent=solved>0?`פתרת בהצלחה ${solved} ${solved===1?'משוואה':'משוואות'}${mode==='timed'?' עם הגבלת זמן':''}.`:'';
+    if(missed.length){
+      q('lastEq').innerHTML=`<div class="head">${missed.length===1?'המשוואה שבה נפסלת':'המשוואות שבהן נפסלת'}</div>`+
+        missed.map((m,i)=>`<div class="missRow"><span class="missNum">${i+1}</span>`+
+          `<div class="eqLine"><span class="m">${ix(m.eq.html)}</span></div>`+
+          `<div class="ans">${m.answer?`התשובה שלך: <span class="m" style="font-size:18px">${numHTML(m.answer)}</span> · `:'הזמן נגמר · '}`+
+          `הפתרון: <span class="m" style="font-size:18px">${answerHTML(m.eq.x)}</span></div></div>`).join('');
       q('lastEq').style.display='';
     } else q('lastEq').style.display='none';
     q('rTotal').textContent=fmtTime(total);
-    q('rAvg').textContent=solved?fmtPrecise(total/(solved+(LIVES-lives))).replace(' שנ׳','s'):'—';
+    q('rAvg').textContent=solved?fmtPrecise(total/(solved+missed.length)).replace(' שנ׳','s'):'—';
     q('rStreak').textContent=bestStreak;
     q('rBest').textContent=best;
-    q('recordText2').textContent=isRecord&&prevBest>0?`שיא אישי חדש! (הקודם: ${prevBest})`:(isRecord?'זה השיא הראשון שנשמר במכשיר הזה.':'');
+    q('recordText2').textContent=isRecord&&prevBest>0?`שיא אישי חדש! (הקודם: ${prevBest})`:(isRecord&&solved>0?'זה השיא הראשון שנשמר במכשיר הזה.':'');
+    // הצעה למשחק עם שעון – רק אחרי משחק טוב בלי שעון
+    const offer=mode==='free'&&solved>=TIMED_OFFER;
+    if(offer) store.set('prismindGuessTimedUnlocked','1');
+    q('timedOffer').classList.toggle('show',offer);
     q('raceLink').classList.toggle('show',!!RACE_URL);
     if(RACE_URL) q('raceLink').href=RACE_URL;
     q('overlay').classList.add('show');
@@ -645,7 +693,7 @@ body{overflow-x:hidden}
 
   function prepare(){
     running=false; clearTimeout(advanceTimer); clearInterval(tickInt);
-    solved=0; lives=LIVES; streak=0; bestStreak=0; current=null; lastMissed=null; totalMs=0; segStart=null; locked=false; awaitingNext=false;
+    solved=0; lives=LIVES; streak=0; bestStreak=0; current=null; missed=[]; refillRun=0; totalMs=0; segStart=null; locked=false; awaitingNext=false;
     usedEq.clear();
     renderHearts();
     q('totalTimeLive').textContent='00:00';
@@ -656,15 +704,17 @@ body{overflow-x:hidden}
     input.value='';
     q('overlay').classList.remove('show');
     const bt=getBest('timed'), bf=getBest('free');
-    q('bestTimed').textContent=bt?`השיא שלך: ${bt}`:'';
+    q('bestTimed').textContent=bt?` · השיא: ${bt}`:'';
     q('bestFree').textContent=bf?`השיא שלך: ${bf}`:'';
+    q('startTimed').classList.toggle('show',store.get('prismindGuessTimedUnlocked')==='1'||bt>0);
+    q('nextRow').classList.remove('last'); q('newRecTag').classList.remove('show'); q('bestLive').classList.remove('newRec');
     trackBase=-1; updateTrack();
     q('introOverlay').style.display='flex';
   }
 
   function start(m){
-    mode=m;
-    q('bestLive').textContent=getBest(mode);
+    mode=m; prevBest=getBest(mode);
+    q('bestLive').textContent=prevBest;
     q('introOverlay').style.display='none';
     running=true;
     nextEquation();
@@ -701,6 +751,7 @@ body{overflow-x:hidden}
   q('home').addEventListener('click',prepare);
   q('resultHome').addEventListener('click',prepare);
   q('again').addEventListener('click',()=>{ const m=mode; prepare(); start(m); });
+  q('offerTimed').addEventListener('click',()=>{ prepare(); start('timed'); });
   q('finish').addEventListener('click',()=>{ if(running) finishGame(false); });
 
   prepare();
